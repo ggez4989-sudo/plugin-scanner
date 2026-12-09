@@ -34,7 +34,7 @@ public class PluginScannerClient implements ClientModInitializer {
                     if (i > 0) plugins.add(name.substring(0, i));
                 }
                 plugins.removeAll(IGNORED);
-
+plugins.removeIf(p -> p.startsWith("fabric"));
                 ctx.getSource().sendFeedback(Text.literal(
                     plugins.isEmpty()
                         ? "Nie wykryto pluginow."
